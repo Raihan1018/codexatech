@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from "react";
 import Swal from "sweetalert2";
 import { FiChevronRight } from "react-icons/fi";
-import logoT from "./assets/logo.jpeg";
-import logo from "./assets/logo.jpeg"; 
-import logo2 from "./assets/logo2.png";
+
+import Logo from "./components/Logo/Logo";
 
 const App = () => {
   const [email, setEmail] = useState("");
@@ -91,32 +90,16 @@ const App = () => {
         />
       </div>
 
-      
       <a
         href="/"
         className="absolute top-6 left-6 z-20 flex items-center gap-3 group cursor-pointer"
       >
-        {/* Icon Container */}
-        <div className="w-36   ">
-          <img
-            src={logo2}
-            alt="CodexaTech"
-            className="w-full h-full "
-          />
-        </div>
-
-        {/* Text */}
-        {/* <h1 className="text-lg md:text-xl font-semibold tracking-tight">
-          <span className="text-white">Codexa</span>
-          <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
-            Tech
-          </span>
-        </h1> */}
+        {/* Logo */}
+        <Logo />
       </a>
 
       <div className="z-10 w-full max-w-5xl px-6 py-12 flex flex-col items-center">
         {/* Main Header */}
-        
 
         <p className="max-w-xl text-center text-slate-400 text-lg md:text-xl mb-12 leading-relaxed">
           We are harvesting the future of digital architecture. Our full-stack
