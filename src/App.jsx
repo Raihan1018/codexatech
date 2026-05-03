@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import Swal from "sweetalert2";
-import { FiCode, FiChevronRight } from "react-icons/fi";
+import { FiChevronRight } from "react-icons/fi";
 import logo from "./assets/logo.jpeg";
 
 const App = () => {
@@ -13,7 +13,7 @@ const App = () => {
     if (savedDate) {
       return parseInt(savedDate);
     } else {
-      const newDate = new Date().getTime() + 10 * 24 * 60 * 60 * 1000; // 10 days
+      const newDate = new Date().getTime() + 10 * 24 * 60 * 60 * 1000;
       localStorage.setItem("launchDate", newDate);
       return newDate;
     }
@@ -89,9 +89,19 @@ const App = () => {
         />
       </div>
 
-      <div className="z-10 w-full max-w-5xl px-6 py-12 flex flex-col items-center">
-        {/* Branding Badge with Logo */}
+      {/* ✅ Logo Top Left */}
+      <div className="absolute top-6 left-6 z-20 flex items-center gap-2 bg-white/5 backdrop-blur-md px-3 py-2 rounded-xl border border-white/10 shadow-lg">
+        <img
+          src={logo}
+          alt="CodexaTech Logo"
+          className="w-10 h-10 md:w-12 md:h-12 object-cover rounded-lg"
+        />
+        {/* <span className="text-white font-semibold text-sm md:text-base tracking-wide">
+          
+        </span> */}
+      </div>
 
+      <div className="z-10 w-full max-w-5xl px-6 py-12 flex flex-col items-center">
         <h1 className="text-6xl md:text-8xl font-black mb-6 tracking-tighter bg-gradient-to-r from-white via-blue-100 to-blue-400 bg-clip-text text-transparent text-center">
           CODEXATECH
         </h1>
@@ -103,41 +113,24 @@ const App = () => {
 
         {/* ✅ COUNTDOWN */}
         <div className="grid grid-flow-col gap-3 md:gap-5 text-center auto-cols-max mb-16">
-          <div className="flex flex-col p-4 bg-white/5 border border-white/10 backdrop-blur-lg rounded-2xl min-w-[80px] md:min-w-[110px]">
-            <span className="font-mono text-4xl md:text-6xl text-blue-400">
-              {format(timeLeft.days)}
-            </span>
-            <span className="text-[10px] uppercase mt-2 text-slate-500 font-bold">
-              days
-            </span>
-          </div>
-
-          <div className="flex flex-col p-4 bg-white/5 border border-white/10 backdrop-blur-lg rounded-2xl min-w-[80px] md:min-w-[110px]">
-            <span className="font-mono text-4xl md:text-6xl text-blue-400">
-              {format(timeLeft.hours)}
-            </span>
-            <span className="text-[10px] uppercase mt-2 text-slate-500 font-bold">
-              hours
-            </span>
-          </div>
-
-          <div className="flex flex-col p-4 bg-white/5 border border-white/10 backdrop-blur-lg rounded-2xl min-w-[80px] md:min-w-[110px]">
-            <span className="font-mono text-4xl md:text-6xl text-blue-400">
-              {format(timeLeft.min)}
-            </span>
-            <span className="text-[10px] uppercase mt-2 text-slate-500 font-bold">
-              min
-            </span>
-          </div>
-
-          <div className="flex flex-col p-4 bg-white/5 border border-white/10 backdrop-blur-lg rounded-2xl min-w-[80px] md:min-w-[110px]">
-            <span className="font-mono text-4xl md:text-6xl text-blue-400">
-              {format(timeLeft.sec)}
-            </span>
-            <span className="text-[10px] uppercase mt-2 text-slate-500 font-bold">
-              sec
-            </span>
-          </div>
+          {[
+            { label: "days", value: timeLeft.days },
+            { label: "hours", value: timeLeft.hours },
+            { label: "min", value: timeLeft.min },
+            { label: "sec", value: timeLeft.sec },
+          ].map((item, index) => (
+            <div
+              key={index}
+              className="flex flex-col p-4 bg-white/5 border border-white/10 backdrop-blur-lg rounded-2xl min-w-[80px] md:min-w-[110px]"
+            >
+              <span className="font-mono text-4xl md:text-6xl text-blue-400">
+                {format(item.value)}
+              </span>
+              <span className="text-[10px] uppercase mt-2 text-slate-500 font-bold">
+                {item.label}
+              </span>
+            </div>
+          ))}
         </div>
 
         {/* Form */}
